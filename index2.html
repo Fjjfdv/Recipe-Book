@@ -1,0 +1,136 @@
+<!-- [
+{
+title: "Masala Dosa",
+imgSrc: "https://tse4.mm.bing.net/th/id/OIP.Q5vy3i2Sojv9sZE9SSsiOQHaE4?pid=Api&P=0&h=180",
+ingredients: ["Rice", "Urad Dal", "Potatoes", "Onion", "Mustard Seeds", "Curry Leaves", "Turmeric", "Green Chilies",
+"Salt", "Oil"],
+videoLink: "https://www.youtube.com/watch?v=AXTeOSF-wTw"
+}
+
+{
+title: "Paneer Butter Masala",
+imgSrc: "https://tse2.mm.bing.net/th/id/OIP.LOJzwjElFSduScKnfq_ALQHaJ4?pid=Api&P=0&h=180",
+ingredients: ["Paneer", "Butter", "Tomato Puree", "Onion", "Cashews", "Cream", "Ginger", "Garlic", "Spices",
+"Coriander"],
+videoLink: "https://youtu.be/bUounn_Bmy4?si=p5Y4h33koWBV1H0J"
+}
+{
+title: "Creamy Tomato Pasta",
+imgSrc: "https://tse3.mm.bing.net/th/id/OIP.mT2i-p4EAb_C-N2Qm5zghgHaLH?pid=Api&P=0&h=180",
+ingredients: ["Pasta", "Tomato Sauce", "Cream", "Garlic", "Onion", "Parmesan", "Basil", "Salt", "Pepper", "Olive Oil"],
+videoLink: "https://youtu.be/12ieDk-uTkw"
+}
+] -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .main {
+            text-align: center;
+            padding: 10px;
+        }
+
+        #root {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 200px;
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: 10px;
+            padding: 10px;
+        }
+
+        .card img {
+            width: 180px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .card ul li {
+            list-style-position: inside; /* bullets को box के अंदर लाना */
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <h1>Recipe Book</h1>
+        <div id="root"></div>
+    </div>
+    <script>
+        let Root = document.getElementById("root");
+        let api = "https://mocki.io/v1/4322b128-e898-4ad8-b677-c65e3451a4cb";
+
+        async function getData() {
+            try {
+                let res = await fetch(api);
+                let data = await res.json();
+                console.log(data);
+                return data;
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        // let result = getData();
+        // console.log(result);
+
+        getData().then((recipes) => {
+            recipes.forEach(recipe => {
+                let card = document.createElement("div");
+                card.classList.add("card");
+
+                let img = document.createElement("img");
+                img.src = recipe.imgSrc;
+                img.classList.add("card-img");
+                card.appendChild(img);
+
+                let cardBody = document.createElement("div");
+                cardBody.classList.add("cardBody");
+
+                let name = document.createElement("h3");
+                name.textContent = recipe.title;
+                cardBody.appendChild(name);
+
+                let video = document.createElement("a");
+                video.href = recipe.videoLink;
+                video.textContent="watch recipe on youTube";
+                video.target="_blank";
+                cardBody.appendChild(video);
+
+                let ingredient = document.createElement("ul");
+                ingredient.classList.add("ingredient");
+
+                recipe.ingredients.forEach(i => {
+                    let li = document.createElement("li");
+                    li.textContent = i;
+                    ingredient.appendChild(li);
+                });
+
+                cardBody.appendChild(ingredient);
+
+                card.appendChild(cardBody);
+                Root.appendChild(card);
+
+            });
+        })
+    </script>
+</body>
+
+</html>
